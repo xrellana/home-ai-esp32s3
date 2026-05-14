@@ -1,0 +1,35 @@
+* text=auto eol=lf
+
+*.c text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.ini text eol=lf
+*.conf text eol=lf
+*.defaults text eol=lf
+*.projbuild text eol=lf
+*.cmake text eol=lf
+CMakeLists.txt text eol=lf
+Kconfig.projbuild text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.wav binary
+*.mp3 binary
+*.flac binary
+*.bin binary
+*.elf binary

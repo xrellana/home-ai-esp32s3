@@ -1,0 +1,65 @@
+menu "Home AI Toy"
+
+    config HOME_AI_ENABLE_WAKENET
+        bool "Enable ESP-SR WakeNet"
+        default y
+        help
+            Uses ESP-SR AFE/WakeNet for local wake-word detection. Configure
+            the actual WakeNet model under "ESP Speech Recognition" in
+            menuconfig. Disable this only for bring-up without ESP-SR.
+
+    config HOME_AI_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+
+    config HOME_AI_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config HOME_AI_SERVER_URL
+        string "Conversation server URL"
+        default "http://192.168.1.10:8000/v1/conversation"
+
+    config HOME_AI_DEVICE_ID
+        string "Device ID"
+        default "esp32s3-n16r8-001"
+
+    config HOME_AI_RECORD_MAX_SECONDS
+        int "Maximum utterance recording seconds"
+        default 10
+        range 2 30
+
+    config HOME_AI_RECORD_MIN_MS
+        int "Minimum recording duration in milliseconds"
+        default 1200
+        range 200 5000
+
+    config HOME_AI_RECORD_END_SILENCE_MS
+        int "End recording after this much silence in milliseconds"
+        default 1000
+        range 200 3000
+
+    config HOME_AI_VAD_ENERGY_THRESHOLD
+        int "Simple recorder VAD energy threshold"
+        default 450
+        range 50 5000
+
+    config HOME_AI_TTS_SAMPLE_RATE_HZ
+        int "Expected TTS WAV sample rate"
+        default 24000
+        range 8000 48000
+
+    config HOME_AI_MAX_RESPONSE_AUDIO_KB
+        int "Maximum response audio size in KiB"
+        default 768
+        range 64 4096
+
+    config HOME_AI_DEBUG_AUTO_WAKE_PERIOD_MS
+        int "Debug auto-wake period; 0 disables"
+        default 0
+        range 0 60000
+        help
+            Set this to a non-zero value during hardware bring-up to simulate a
+            wake event without WakeNet. Keep it at 0 for real wake-word work.
+
+endmenu

@@ -216,3 +216,55 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ESP-IDF / CMake
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.old
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# Firmware outputs
+*.bin
+*.elf
+*.map
+*.hex
+*.uf2
+*.lst
+*.su
+*.o
+*.obj
+*.a
+
+# Local device/server config
+secrets.h
+wifi_secrets.h
+*.local
+*.local.*
+
+# Logs and runtime captures
+logs/
+*.log
+*.pcap
+*.wav
+*.raw
+*.pcm
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Windows shortcuts / metadata
+*.lnk
+desktop.ini

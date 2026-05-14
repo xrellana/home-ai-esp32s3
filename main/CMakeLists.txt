@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS
+        "src/app_main.c"
+        "src/ai_http_client.c"
+        "src/audio_mic.c"
+        "src/audio_speaker.c"
+        "src/recorder.c"
+        "src/wake_detector.c"
+        "src/wav.c"
+        "src/wifi_manager.c"
+    INCLUDE_DIRS
+        "include"
+)

@@ -1,0 +1,13 @@
+#pragma once
+
+#include "driver/gpio.h"
+
+// INMP441
+#define BOARD_MIC_GPIO_DIN   GPIO_NUM_6
+#define BOARD_MIC_GPIO_BCLK  GPIO_NUM_5
+#define BOARD_MIC_GPIO_WS    GPIO_NUM_4
+
+// MAX98357A
+#define BOARD_SPK_GPIO_DOUT  GPIO_NUM_7
+#define BOARD_SPK_GPIO_BCLK  GPIO_NUM_15
+#define BOARD_SPK_GPIO_WS    GPIO_NUM_16
