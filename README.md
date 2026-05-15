@@ -5,7 +5,7 @@ ESP32-S3 voice toy prototype:
 - ESP32-S3-N16R8 firmware uses ESP-IDF.
 - INMP441 captures local audio.
 - ESP-SR/WakeNet is the planned local wake-word path.
-- Linux server calls Gemini for audio understanding and TTS.
+- Linux server calls Cortex AI for audio understanding and TTS.
 - MAX98357A plays the returned WAV audio.
 
 Current status: ESP-IDF and FastAPI project skeleton with hardware module boundaries.
@@ -16,7 +16,7 @@ an ESP-SR WakeNet model selected in `menuconfig`.
 
 ```text
 main/                 ESP-IDF firmware component
-server/               FastAPI backend for Gemini conversation + TTS
+server/               FastAPI backend for Cortex AI conversation + TTS
 docs/                 wiring, protocol, and bring-up notes
 partitions.csv        ESP32-S3 16MB flash partition layout
 sdkconfig.defaults    starter ESP-IDF defaults
@@ -53,3 +53,7 @@ pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+Set `CORTEX_API_KEY` in `server/.env`. By default the backend uses Cortex's
+Gemini-native gateway at `https://vertex.claude.gg` because the device sends
+inline WAV audio and expects a WAV TTS response.

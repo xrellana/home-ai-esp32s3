@@ -55,6 +55,18 @@ Edit `.env`, then run:
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
+Required backend settings:
+
+```dotenv
+CORTEX_API_KEY=your-cortex-key
+CORTEX_BASE_URL=https://vertex.claude.gg
+CORTEX_CHAT_MODEL=gemini-3-flash-preview
+CORTEX_TTS_MODEL=gemini-3.1-flash-tts-preview
+```
+
+The default Cortex path uses the Gemini-native `generateContent` shape so the
+server can send inline WAV audio and request audio output for TTS.
+
 Check:
 
 ```bash

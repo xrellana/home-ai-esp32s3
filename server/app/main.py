@@ -5,21 +5,21 @@ from fastapi.responses import Response
 
 from .audio_utils import validate_wav
 from .config import Settings, get_settings
-from .gemini_client import GeminiClient
+from .cortex_client import CortexClient
 from .session_store import SessionStore
 
 app = FastAPI(title="Home AI ESP32-S3 backend")
 
 _store: SessionStore | None = None
-_gemini: GeminiClient | None = None
+_cortex: CortexClient | None = None
 
 
 @app.on_event("startup")
 def startup() -> None:
-    global _store, _gemini
+    global _store, _cortex
     settings = get_settings()
     _store = SessionStore(max_turns=settings.max_session_turns)
-    _gemini = GeminiClient(settings)
+    _cortex = CortexClient(settings)
 
 
 def get_store() -> SessionStore:
@@ -28,10 +28,10 @@ def get_store() -> SessionStore:
     return _store
 
 
-def get_gemini() -> GeminiClient:
-    if _gemini is None:
+def get_cortex() -> CortexClient:
+    if _cortex is None:
         raise RuntimeError("server not initialized")
-    return _gemini
+    return _cortex
 
 
 @app.get("/health")
@@ -47,7 +47,7 @@ async def conversation(
     audio: UploadFile = File(...),
     settings: Settings = Depends(get_settings),
     store: SessionStore = Depends(get_store),
-    gemini: GeminiClient = Depends(get_gemini),
+    cortex: CortexClient = Depends(get_cortex),
 ) -> Response:
     if sample_rate != 16000:
         raise HTTPException(status_code=400, detail="sample_rate must be 16000")
@@ -60,18 +60,18 @@ async def conversation(
 
     history = store.history_text(device_id)
     try:
-        answer = gemini.answer_audio(
+        answer = cortex.answer_audio(
             audio_wav=audio_wav,
             history=history,
             language_hint=language,
         )
-        user_summary = gemini.summarize_user_audio(
+        user_summary = cortex.summarize_user_audio(
             audio_wav=audio_wav,
             language_hint=language,
         )
-        response_wav = gemini.synthesize_wav(answer)
+        response_wav = cortex.synthesize_wav(answer)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Gemini request failed: {exc}") from exc
+        raise HTTPException(status_code=502, detail=f"Cortex request failed: {exc}") from exc
 
     store.add_turn(device_id, user_summary=user_summary, assistant_text=answer)
     answer_b64 = base64.b64encode(answer.encode("utf-8")).decode("ascii")
